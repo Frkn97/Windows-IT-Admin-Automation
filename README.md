@@ -29,3 +29,12 @@ Kurumsal IT Sistem Yönetimi ve Helpdesk operasyonlarında tekrarlayan görevler
     Set-ExecutionPolicy Bypass -Scope Process -Force
     .\Bulk-ADUserCreate.ps1 -CsvPath "C:\IT-Automation\new_hires.csv"
     .\System-HealthCheck.ps1 -ReportPath "C:\IT-Automation\SystemHealthReport.html"
+
+---
+
+## ⏰ Zamanlanmış Görev (Task Scheduler) Entegrasyonu
+Sistem sağlığı denetiminin her sabah `08:00`'de otomatik çalışması için Windows Task Scheduler kaydı:
+
+    $Action = New-ScheduledTaskAction -Execute "PowerShell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File C:\IT-Automation\System-HealthCheck.ps1"
+    $Trigger = New-ScheduledTaskTrigger -Daily -At 8:00AM
+    Register-ScheduledTask -TaskName "Daily-System-HealthCheck" -Action $Action -Trigger $Trigger -RunLevel Highest
